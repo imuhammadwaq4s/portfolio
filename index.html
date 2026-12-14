@@ -174,7 +174,7 @@
   @media (max-width: 640px) { .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
   .sk { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 8px 16px; background: var(--soft); text-align: center; font-size: 14.5px; font-weight: 500; color: var(--ink); transition: transform .3s, background-color .3s, color .3s; }
   .sk svg { width: 32px; height: 32px; fill: currentColor; transition: transform .4s cubic-bezier(.2,.9,.3,1.3); }
-  .sk .tx { width: 32px; height: 32px; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  .sk .skill-pictogram { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .sk:hover { transform: translateY(-4px); background: var(--navy); color: #fff; }
   .sk:hover svg { transform: scale(1.12) rotate(-6deg); }
 
@@ -1183,89 +1183,36 @@
 
   /* ---------- skills ---------- */
   var SK = [
-  [
-    "python"
-  ],
-  [
-    "cplusplus"
-  ],
-  [
-    "linux",
-    "Ubuntu Linux"
-  ],
-  [
-    "",
-    "MATLAB",
-    "MAT"
-  ],
-  [
-    "",
-    "USRP",
-    "SDR"
-  ],
-  [
-    "",
-    "srsRAN 4G",
-    "LTE"
-  ],
-  [
-    "",
-    "Open5GS",
-    "5GS"
-  ],
-  [
-    "",
-    "AutoCAD",
-    "CAD"
-  ],
-  [
-    "",
-    "SolidWorks",
-    "SW"
-  ],
-  [
-    "",
-    "Keysight ADS",
-    "ADS"
-  ],
-  [
-    "",
-    "CST Studio Suite",
-    "CST"
-  ],
-  [
-    "",
-    "Ansys HFSS",
-    "HFSS"
-  ],
-  [
-    "",
-    "Proteus",
-    "SIM"
-  ],
-  [
-    "",
-    "Multisim",
-    "SIM"
-  ],
-  [
-    "",
-    "EasyEDA",
-    "PCB"
-  ],
-  [
-    "",
-    "Altium Designer",
-    "PCB"
-  ],
-  [
-    "",
-    "COMSOL Multiphysics",
-    "FEA"
-  ]
-];
+    ["Python","python"],
+    ["C++","cplusplus"],
+    ["Ubuntu Linux","linux"],
+    ["MATLAB",null,"M2 18l6-9 4 4 5-10 5 15-9 3zM8 9l5 12"],
+    ["USRP",null,"M4 10h16v11H4zM8 10V3m8 7V3M7 16h5"],
+    ["srsRAN 4G",null,"M12 9v12M8 21h8M5 4a9 9 0 0 0 0 12m14-12a9 9 0 0 1 0 12M8 7a5 5 0 0 0 0 6m8-6a5 5 0 0 1 0 6"],
+    ["Open5GS",null,"M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4"],
+    ["AutoCAD",null,"M3 21L16 3v18zM9 18l4-6v6zM16 8h-2m2 4h-2"],
+    ["SolidWorks",null,"M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8"],
+    ["Keysight ADS",null,"M2 12h4l2-7 4 14 4-14 2 7h4"],
+    ["CST Studio Suite",null,"M4 5c7 0 9 14 16 14M4 10c7 0 9 4 16 4M4 19c7 0 9-14 16-14"],
+    ["Ansys HFSS",null,"M3 9h5l8-5v16l-8-5H3zM8 9v6m11-7 2-2m-2 10 2 2m-2-6h3"],
+    ["Proteus",null,"M6 6h12v12H6zM9 9h6v6H9zM9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"],
+    ["Multisim",null,"M3 5h18v14H3zM6 14h2v-4h4v4h3v-4h3"],
+    ["EasyEDA",null,"M2 12h3l2-4 3 8 3-8 2 4h3m0 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"],
+    ["Altium Designer",null,"M3 4h18v16H3zM7 15h5v-5h5m-10 5a1 1 0 1 0 0 .01m10-5a1 1 0 1 0 0 .01"],
+    ["COMSOL Multiphysics",null,"M12 3l9 17H3zM7.5 12h9M7.5 12l4.5 8 4.5-8"]
+  ];
   var sg = document.getElementById("skills-grid");
-  if (sg) SK.forEach(function (s, i) { var d = document.createElement("div"); d.className = "sk rv"; d.style.transitionDelay = (i % 8) * 0.04 + "s"; d.innerHTML = (s[0] ? svgI(s[0]) : '<span class="tx">' + s[2] + "</span>") + "<span></span>"; d.lastChild.textContent = s[1] || BI[s[0]][0]; sg.appendChild(d); });
+  if (sg) SK.forEach(function ([name, brand, path], i) {
+    var tile = document.createElement("div");
+    tile.className = "sk rv";
+    tile.style.transitionDelay = (i % 8) * 0.04 + "s";
+    tile.innerHTML = brand ? svgI(brand) :
+      '<svg class="skill-pictogram" viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+    var label = document.createElement("span");
+    label.textContent = name;
+    tile.appendChild(label);
+    sg.appendChild(tile);
+  });
 
   /* ---------- icons ---------- */
   document.querySelectorAll("[data-ic]").forEach(function (a) { a.innerHTML = svgI(a.dataset.ic); });
