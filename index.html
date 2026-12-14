@@ -211,12 +211,11 @@
   .contact > *:not(canvas) { position: relative; }
   .contact h2 { color: #000; font-size: clamp(38px, 5vw, 64px); font-weight: 800; margin-bottom: 14px; }
   .contact p { max-width: 52ch; margin: 0 auto 24px; }
-  .contact-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 850px; margin: 0 auto; }
-  .contact-details > div { padding: 14px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper, #f9f6ef); }
+  .contact-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 auto; }
+  .contact-details > div { min-width: 0; max-width: 100%; box-sizing: border-box; padding: 14px clamp(12px, 2vw, 24px); border: 1px solid var(--rule); border-radius: 12px; background: var(--paper, #f9f6ef); }
   .contact-details dt { margin-bottom: 5px; font-size: .88rem; font-weight: 700; color: var(--navy); }
   .contact-details dd { margin: 0; overflow-wrap: anywhere; }
   .contact-details a { color: inherit; text-underline-offset: .2em; }
-  @media (max-width: 760px) { .contact-details { grid-template-columns: 1fr; max-width: 410px; } }
   .contact .socials { display: flex; justify-content: center; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
   .contact .socials a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(0,0,0,.35); color: #000; background: rgba(255,255,255,.5); transition: background-color .25s, color .25s, transform .25s; }
   .contact .socials a:hover { background: #000; color: #fff; transform: translateY(-3px); }
