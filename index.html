@@ -170,13 +170,16 @@
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr; gap: 44px; } }
 
   /* ---------- skills ---------- */
-  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 14px; }
-  @media (max-width: 640px) { .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
-  .sk { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 8px 16px; background: var(--soft); text-align: center; font-size: 14.5px; font-weight: 500; color: var(--ink); transition: transform .3s, background-color .3s, color .3s; }
-  .sk svg { width: 32px; height: 32px; fill: currentColor; transition: transform .4s cubic-bezier(.2,.9,.3,1.3); }
+  .skill-group + .skill-group { margin-top: clamp(26px, 4vw, 44px); }
+  .skill-group h3 { margin: 0 0 14px; color: var(--navy); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+  .sk { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 112px; padding: 16px 8px; border: 1px solid var(--rule); border-radius: 14px; background: var(--soft); text-align: center; font-size: 14.5px; font-weight: 600; transition: transform .3s, border-color .3s; }
+  .sk svg { width: 38px; height: 38px; flex: none; color: var(--skill-color); fill: currentColor; }
   .sk .skill-pictogram { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .sk:hover { transform: translateY(-4px); background: var(--navy); color: #fff; }
-  .sk:hover svg { transform: scale(1.12) rotate(-6deg); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .sk:hover { transform: translateY(-3px); border-color: var(--skill-color); }
+  }
 
   /* ---------- three-up ---------- */
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -208,9 +211,12 @@
   .contact > *:not(canvas) { position: relative; }
   .contact h2 { color: #000; font-size: clamp(38px, 5vw, 64px); font-weight: 800; margin-bottom: 14px; }
   .contact p { max-width: 52ch; margin: 0 auto 24px; }
-  .contact .mail { font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; color: #000; text-decoration: none; border-bottom: 2px solid rgba(0,0,0,.3); overflow-wrap: anywhere; }
-  .contact .mail:hover { border-color: #000; }
-  .contact .acts { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+  .contact-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 850px; margin: 0 auto; }
+  .contact-details > div { padding: 14px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper, #f9f6ef); }
+  .contact-details dt { margin-bottom: 5px; font-size: .88rem; font-weight: 700; color: var(--navy); }
+  .contact-details dd { margin: 0; overflow-wrap: anywhere; }
+  .contact-details a { color: inherit; text-underline-offset: .2em; }
+  @media (max-width: 760px) { .contact-details { grid-template-columns: 1fr; max-width: 410px; } }
   .contact .socials { display: flex; justify-content: center; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
   .contact .socials a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(0,0,0,.35); color: #000; background: rgba(255,255,255,.5); transition: background-color .25s, color .25s, transform .25s; }
   .contact .socials a:hover { background: #000; color: #fff; transform: translateY(-3px); }
@@ -472,7 +478,18 @@
   <!-- ================= SKILLS ================= -->
   <section class="sec" id="skills">
     <div class="sh rv"><h2>Skills.</h2></div>
-    <div class="skills" id="skills-grid"></div>
+    <section class="skill-group" aria-labelledby="programming-label">
+      <h3 id="programming-label">Programming Languages</h3>
+      <div class="skills" id="programming-skills"></div>
+    </section>
+    <section class="skill-group" aria-labelledby="wireless-label">
+      <h3 id="wireless-label">Wireless &amp; Networking</h3>
+      <div class="skills" id="wireless-skills"></div>
+    </section>
+    <section class="skill-group" aria-labelledby="software-label">
+      <h3 id="software-label">Engineering Software</h3>
+      <div class="skills" id="software-skills"></div>
+    </section>
   </section>
 
   <!-- ================= VENTURES / CERTS / COLLAB ================= -->
@@ -491,10 +508,13 @@
   <!-- ================= CONTACT ================= -->
   <section class="contact rv" id="contact">
     <canvas id="waves" aria-hidden="true"></canvas>
-    <h2>Get in Touch.</h2>
-    <p>Contact me about wireless systems, energy harvesting, or renewable energy research.</p>
-    <a class="mail" href="mailto:muhammad.waqas1@maine.edu">muhammad.waqas1@maine.edu</a>
-    <div class="acts"><a class="btn" href="mailto:muhammad.waqas1@maine.edu">Send an email</a><button class="btn ghost" type="button" data-copy>Copy address</button></div>
+    <h2>Connect</h2>
+    <p>Whether you’d like to discuss research, explore a collaboration, or simply say hello, feel free to reach out. I’ll do my best to respond promptly.</p>
+    <dl class="contact-details">
+      <div><dt>Phone</dt><dd><a href="tel:+12078819336">(207) 881-9336</a></dd></div>
+      <div><dt>University email</dt><dd><a href="mailto:muhammad.waqas1@maine.edu">muhammad.waqas1@maine.edu</a></dd></div>
+      <div><dt>Personal email</dt><dd><a href="mailto:imuhammadwaq4s@gmail.com">imuhammadwaq4s@gmail.com</a></dd></div>
+    </dl>
     <div class="socials" id="socials"></div>
     <div class="addr">University of Maine · Orono, ME</div>
     <div class="copy">© 2026 Muhammad Waqas</div>
@@ -941,6 +961,14 @@
     "Compétences.",
     "Habilidades."
   ],
+  "Connect": ["联系我", "Me contacter", "Contacto"],
+  "Programming Languages": ["编程语言", "Langages de programmation", "Lenguajes de programación"],
+  "Wireless & Networking": ["无线与网络", "Sans fil et réseaux", "Comunicaciones inalámbricas y redes"],
+  "Engineering Software": ["工程软件", "Logiciels d’ingénierie", "Software de ingeniería"],
+  "Phone": ["电话", "Téléphone", "Teléfono"],
+  "University email": ["大学邮箱", "E-mail universitaire", "Correo universitario"],
+  "Personal email": ["个人邮箱", "E-mail personnel", "Correo personal"],
+  "Whether you’d like to discuss research, explore a collaboration, or simply say hello, feel free to reach out. I’ll do my best to respond promptly.": ["无论是想探讨研究、寻求合作，还是打个招呼，欢迎与我联系。我会尽快回复。", "Pour discuter de recherche, envisager une collaboration ou simplement dire bonjour, n’hésitez pas à me contacter. Je ferai de mon mieux pour vous répondre rapidement.", "Si quieres conversar sobre investigación, explorar una colaboración o simplemente saludar, escríbeme. Haré lo posible por responder pronto."],
   "Get in Touch.": [
     "联系我。",
     "Me contacter.",
@@ -1181,7 +1209,7 @@
   var SK = [
     ["Python","python"],
     ["C++","cplusplus"],
-    ["Ubuntu Linux","linux"],
+    ["Ubuntu Linux","ubuntu"],
     ["MATLAB",null,"M2 18l6-9 4 4 5-10 5 15-9 3zM8 9l5 12"],
     ["USRP",null,"M4 10h16v11H4zM8 10V3m8 7V3M7 16h5"],
     ["srsRAN 4G",null,"M12 9v12M8 21h8M5 4a9 9 0 0 0 0 12m14-12a9 9 0 0 1 0 12M8 7a5 5 0 0 0 0 6m8-6a5 5 0 0 1 0 6"],
@@ -1197,17 +1225,21 @@
     ["Altium Designer",null,"M3 4h18v16H3zM7 15h5v-5h5m-10 5a1 1 0 1 0 0 .01m10-5a1 1 0 1 0 0 .01"],
     ["COMSOL Multiphysics",null,"M12 3l9 17H3zM7.5 12h9M7.5 12l4.5 8 4.5-8"]
   ];
-  var sg = document.getElementById("skills-grid");
-  if (sg) SK.forEach(function ([name, brand, path], i) {
+  var programmingSkills = new Set(["Python", "C++", "MATLAB"]);
+  var wirelessSkills = new Set(["Ubuntu Linux", "USRP", "srsRAN 4G", "Open5GS"]);
+  var skillColors = ["#2d6094", "#2d716a", "#8b511d", "#715495", "#a93b3d"];
+  SK.forEach(function ([name, brand, path], i) {
+    var group = programmingSkills.has(name) ? "programming" : wirelessSkills.has(name) ? "wireless" : "software";
     var tile = document.createElement("div");
     tile.className = "sk rv";
+    tile.style.setProperty("--skill-color", brand ? "#" + BI[brand][1] : skillColors[i % skillColors.length]);
     tile.style.transitionDelay = (i % 8) * 0.04 + "s";
     tile.innerHTML = brand ? svgI(brand) :
       '<svg class="skill-pictogram" viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
     var label = document.createElement("span");
     label.textContent = name;
     tile.appendChild(label);
-    sg.appendChild(tile);
+    document.getElementById(group + "-skills").appendChild(tile);
   });
 
   /* ---------- icons ---------- */
@@ -1241,7 +1273,6 @@
   var toast = document.getElementById("toast"), tt;
   function say(m) { toast.textContent = tr(m); toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("show"); }, 1700); }
   function copy(text, msg) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(msg); }, function () { say("Copy failed"); }); else say("Copy failed"); }
-  document.querySelectorAll("[data-copy]").forEach(function (b) { b.addEventListener("click", function () { copy("muhammad.waqas1@maine.edu", "Email copied"); }); });
 
   /* ---------- menu ---------- */
   var burger = document.getElementById("burger");
