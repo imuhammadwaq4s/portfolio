@@ -154,8 +154,13 @@
   @media (max-width: 860px) { .pubs { grid-template-columns: 1fr; } .pub { padding: 22px; } }
 
   /* ---------- timeline ---------- */
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-  .cols h3.colh { font-size: 26px; font-weight: 800; margin-bottom: 20px; }
+  #experience .colh { font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+  .education-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .education-card { min-width: 0; padding: clamp(16px, 2.4vw, 24px); background: var(--soft); border: 1px solid var(--rule); border-radius: 14px; }
+  .experience-history { margin-top: clamp(26px, 4vw, 44px); padding-top: clamp(22px, 3vw, 32px); border-top: 1px solid var(--rule); }
+  .education-card .when { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .education-card h4 { font-size: 20px; line-height: 1.3; margin: 4px 0; }
+  .education-card .org { color: var(--muted); font-size: 15px; }
   .tl { position: relative; padding-left: 28px; }
   .tl::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
   .tl .bar { position: absolute; left: 5px; top: 8px; width: 2px; height: 0; background: var(--navy); }
@@ -167,7 +172,7 @@
   .ti h4 { font-size: 20px; line-height: 1.3; margin: 2px 0; }
   .ti .org { color: var(--muted); font-size: 15px; }
   .ti p { margin: 4px 0 0; font-size: 15.5px; }
-  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; gap: 44px; } }
+  @media (max-width: 760px) { .education-grid { grid-template-columns: 1fr; } }
 
   /* ---------- skills ---------- */
   .skill-group + .skill-group { margin-top: clamp(26px, 4vw, 44px); }
@@ -463,15 +468,28 @@
 
   <!-- ================= EDUCATION + EXPERIENCE ================= -->
   <section class="sec" id="experience">
-<div class="sh rv"><h2>Education &amp; Experience.</h2></div><div class="cols"><div class="rv"><h3 class="colh">Education</h3><div class="tl" data-tl><span class="bar"></span><div class="ti"><div class="when">Present</div><h4>Ph.D. in Electrical Engineering</h4><div class="org">University of Maine</div></div>
-<div class="ti"><div class="when">Jun 2026</div><h4>Master of Engineering in Electrical Engineering</h4><div class="org">University of Electronic Science and Technology of China</div></div>
-<div class="ti"><div class="when">Nov 2023</div><h4>B.S. in Electrical Engineering</h4><div class="org">Government College University Faisalabad</div></div></div></div><div class="rv"><h3 class="colh">Research &amp; Industry Experience</h3><div class="tl" data-tl><span class="bar"></span><div class="ti"><div class="when">Sep 2026 – Present</div><h4>Graduate Research Assistant</h4><div class="org">University of Maine</div><p>Built a private LTE Band 8 (900 MHz) testbed with a USRP B210, Ubuntu, srsRAN 4G, and Open5GS.</p></div>
+    <div class="sh rv"><h2>Education &amp; Experience.</h2></div>
+    <div class="rv">
+      <h3 class="colh">Education</h3>
+      <div class="education-grid">
+        <div class="education-card"><div class="when">Present</div><h4>Ph.D. in Electrical Engineering</h4><div class="org">University of Maine</div></div>
+<div class="education-card"><div class="when">Jun 2026</div><h4>Master of Engineering in Electrical Engineering</h4><div class="org">University of Electronic Science and Technology of China</div></div>
+<div class="education-card"><div class="when">Nov 2023</div><h4>B.S. in Electrical Engineering</h4><div class="org">Government College University Faisalabad</div></div>
+      </div>
+    </div>
+    <div class="experience-history rv">
+      <h3 class="colh">Research &amp; Industry Experience</h3>
+      <div class="tl" data-tl>
+        <span class="bar" aria-hidden="true"></span>
+        <div class="ti"><div class="when">Sep 2026 – Present</div><h4>Graduate Research Assistant</h4><div class="org">University of Maine</div><p>Built a private LTE Band 8 (900 MHz) testbed with a USRP B210, Ubuntu, srsRAN 4G, and Open5GS.</p></div>
 <div class="ti"><div class="when">Jul – Aug 2026</div><h4>Research Intern</h4><div class="org">Westlake University</div><p>Evaluated optical and physical sensing with computer vision for a non-invasive smart-toilet platform investigating potential biomarkers for early cancer detection.</p></div>
 <div class="ti"><div class="when">Aug 2025 – Jul 2026</div><h4>Research Assistant</h4><div class="org">University of Electronic Science and Technology of China</div><p>Designed a SolidWorks assembly for a smart-home camera with a rotating turntable, sliding mount, antenna array, and protective enclosure.</p></div>
 <div class="ti"><div class="when">Jan 2022 – Jul 2023</div><h4>Undergraduate Researcher</h4><div class="org">Government College University Faisalabad</div><p>Built an Arduino Nano prototype that tracked the sun and closed automatically during rain. Prototype testing showed about 40% more energy capture than a fixed panel.</p></div>
 <div class="ti"><div class="when">Mar – Aug 2024</div><h4>Proposal Engineer</h4><div class="org">Energy Automation Solutions &amp; Technology</div><p>Documented equipment requirements, electrical loads, and industrial component specifications for Atlas Honda, Ashraf Sugar Mills, and TPAL Tea Factory.</p></div>
 <div class="ti"><div class="when">Jul – Aug 2022</div><h4>Engineering Intern</h4><div class="org">Asia Ghee Mills Pvt. Ltd.</div><p>Configured 12 I/O channels for PLC and SCADA integration. Observed plant controls, power distribution, and vacuum circuit breaker operation.</p></div>
-<div class="ti"><div class="when">Jul–Sep 2021</div><h4>Engineering Intern</h4><div class="org">Multan Electric Power Company</div><p>Recorded load, voltage, and power-factor readings for three transformers and five feeders. Assisted with protective relay testing and substation inspections.</p></div></div></div></div>
+<div class="ti"><div class="when">Jul–Sep 2021</div><h4>Engineering Intern</h4><div class="org">Multan Electric Power Company</div><p>Recorded load, voltage, and power-factor readings for three transformers and five feeders. Assisted with protective relay testing and substation inspections.</p></div>
+      </div>
+    </div>
   </section>
 
   <!-- ================= SKILLS ================= -->
