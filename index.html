@@ -174,6 +174,17 @@
   .ti p { margin: 4px 0 0; font-size: 15.5px; }
   @media (max-width: 760px) { .education-grid { grid-template-columns: 1fr; } }
 
+
+.references .sh h2::after { content: ""; display: block; width: 3rem; height: 2px; margin-top: .75rem; background: var(--accent); }
+.reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 4vw, 48px) clamp(24px, 5vw, 60px); }
+.reference { min-width: 0; margin: 0; display: flex; flex-direction: column; }
+.reference-topic { margin: 0 0 8px; color: var(--navy); font-size: .82rem; font-weight: 700; }
+.reference blockquote { flex: 1; margin: 0 0 14px; border-inline-start: 2px solid var(--accent); padding-inline-start: 16px; font-style: italic; line-height: 1.65; }
+.reference blockquote p { margin: 0; }
+.reference figcaption { display: grid; gap: 2px; color: var(--muted); font-size: .9rem; }
+.reference figcaption strong { color: var(--ink); font-size: 1rem; }
+@media (max-width: 700px) { .reference-grid { grid-template-columns: minmax(0, 1fr); } }
+
   /* ---------- skills ---------- */
   .skill-group + .skill-group { margin-top: clamp(26px, 4vw, 44px); }
   .skill-group h3 { margin: 0 0 14px; color: var(--navy); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
@@ -492,6 +503,37 @@
     </div>
   </section>
 
+  <section class="sec references" id="references" aria-labelledby="references-title">
+    <div class="sh rv"><h2 id="references-title">References</h2></div>
+    <div class="reference-grid">
+      <figure class="reference rv">
+        <p class="reference-topic">Engineering prototyping</p>
+        <blockquote lang="en" translate="no"><p>“One of his commendable projects involved the design of a turntable-based automatic communication device, in which he employed his SolidWorks expertise to translate conceptual ideas into a functional engineering prototype.”</p></blockquote>
+        <figcaption><strong translate="no">Dr. Li Xiaoning</strong><span>Master’s supervisor</span><span translate="no">University of Electronic Science and Technology of China</span></figcaption>
+      </figure>
+      <figure class="reference rv">
+        <p class="reference-topic">Power systems analysis</p>
+        <blockquote lang="en" translate="no"><p>“Throughout the course, Muhammad consistently demonstrated a deep understanding of complex power system concepts, including dynamic stability, optimal control, and real-time operation strategies.”</p></blockquote>
+        <figcaption><strong translate="no">Prof. Han Yang</strong><span>Power System Operation and Control instructor</span><span translate="no">University of Electronic Science and Technology of China</span></figcaption>
+      </figure>
+      <figure class="reference rv">
+        <p class="reference-topic">Applied learning</p>
+        <blockquote lang="en" translate="no"><p>“During this period, I found him to be a very hardworking student with a keen interest in developing and implementing innovative ideas. He has the ability to learn new skills and put them into practice.”</p></blockquote>
+        <figcaption><strong translate="no">Dr. Umer Ijaz Randhawa</strong><span>Final-year project supervisor</span><span translate="no">Government College University Faisalabad</span></figcaption>
+      </figure>
+      <figure class="reference rv">
+        <p class="reference-topic">Entrepreneurship</p>
+        <blockquote lang="en" translate="no"><p>“He displayed an entrepreneurial spirit by engaging with the Business Incubation Center (BIC) at GCUF and emerged as a winner, a testament to his innovative thinking and determination.”</p></blockquote>
+        <figcaption><strong translate="no">Dr. Kashif Nisar Paracha</strong><span>Assistant Professor and Coordinator</span><span translate="no">Government College University Faisalabad</span></figcaption>
+      </figure>
+      <figure class="reference rv">
+        <p class="reference-topic">Professional communication</p>
+        <blockquote lang="en" translate="no"><p>“By character, Muhammad Waqas has been a confident, responsible and motivated student with good communication skills and a very professional attitude.”</p></blockquote>
+        <figcaption><strong translate="no">Prof. Abdul Rauf Bhatti</strong><span>Electronic Devices and Circuits instructor</span><span translate="no">Government College University Faisalabad</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- ================= SKILLS ================= -->
   <section class="sec" id="skills">
     <div class="sh rv"><h2>Skills.</h2></div>
@@ -514,7 +556,7 @@
 <div class="sh rv"><h2>Leadership.</h2></div><div class="box rv"><h3>Startup Team Lead</h3><div class="item">Led a 12-member startup team through GCUF’s Business Incubation Center and PITB’s Regional Plan 9. Conducted market research, financial modeling, and business model development, placing in the top 7 of 30 startup ideas.</div></div>
   </section>
 
-  <!-- ================= RECOMMENDATIONS ================= -->
+
   
 
   <!-- ================= LIFE ================= -->
